@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدورات التدريبية - المؤسسة العامة للتدريب المهني والتقني - فرع حائل</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="التدريب التقني">
+    <link rel="apple-touch-icon" href="images/logo.svg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/courses.css">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.svg" alt="شعار المؤسسة العامة للتدريب المهني والتقني">
+                    <div class="logo-text">
+                        <h1>المؤسسة العامة للتدريب المهني والتقني</h1>
+                        <p>فرع حائل</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="courses.html" class="active">الدورات</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="index.html#contact">اتصل بنا</a></li>
+                        <li><a href="login.html" class="login-btn">تسجيل الدخول</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>الدورات التدريبية</h1>
+                <p>اكتشف مجموعة متنوعة من الدورات التدريبية المميزة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن دورة...">
+                    <button type="button" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-container">
+                    <select id="categoryFilter">
+                        <option value="">جميع الفئات</option>
+                        <option value="مهارات إدارية">مهارات إدارية</option>
+                        <option value="تقنية المعلومات">تقنية المعلومات</option>
+                        <option value="اللغات">اللغات</option>
+                        <option value="التطوير المهني">التطوير المهني</option>
+                        <option value="المهارات الشخصية">المهارات الشخصية</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <!-- Statistics Section -->
+            <div class="courses-stats">
+                <div class="stat-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="stat-content">
+                        <h3 id="totalCourses">0</h3>
+                        <p>إجمالي الدورات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-content">
+                        <h3 id="totalStudents">0</h3>
+                        <p>المتدربين المسجلين</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-content">
+                        <h3 id="upcomingCourses">0</h3>
+                        <p>دورات قادمة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-certificate"></i>
+                    <div class="stat-content">
+                        <h3 id="completedCourses">0</h3>
+                        <p>دورات مكتملة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Loading Spinner -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>جاري تحميل الدورات...</p>
+                </div>
+                
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>لا توجد دورات</h3>
+                    <p>لم يتم العثور على دورات تدريبية تطابق البحث</p>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="load-more-container" id="loadMoreContainer" style="display: none;">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i>
+                    تحميل المزيد من الدورات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>التسجيل في الدورة التدريبية</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="course-info" id="courseInfo">
+                    <!-- Course details will be loaded here -->
+                </div>
+                
+                <form class="registration-form" id="registrationForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="studentName" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم الهوية الوطنية</label>
+                        <input type="text" id="studentNationalId" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="studentEmail" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم الجوال</label>
+                        <input type="tel" id="studentPhone" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>المؤهل العلمي</label>
+                        <select id="educationLevel" required>
+                            <option value="">اختر المؤهل العلمي</option>
+                            <option value="ثانوية عامة">ثانوية عامة</option>
+                            <option value="دبلوم">دبلوم</option>
+                            <option value="بكالوريوس">بكالوريوس</option>
+                            <option value="ماجستير">ماجستير</option>
+                            <option value="دكتوراه">دكتوراه</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>مجال العمل</label>
+                        <select id="workField" required>
+                            <option value="">اختر مجال العمل</option>
+                            <option value="القطاع الحكومي">القطاع الحكومي</option>
+                            <option value="القطاع الخاص">القطاع الخاص</option>
+                            <option value="العمل الحر">العمل الحر</option>
+                            <option value="طالب">طالب</option>
+                            <option value="باحث عن عمل">باحث عن عمل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>سبب الالتحاق بالدورة</label>
+                        <textarea id="registrationReason" rows="3" 
+                                  placeholder="اذكر سبب رغبتك في الالتحاق بهذه الدورة"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="termsAgree" required>
+                            <span class="checkmark"></span>
+                            أوافق على <a href="#" id="viewTerms">الشروط والأحكام</a> والالتزام بحضور جميع جلسات الدورة
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notificationsAgree">
+                            <span class="checkmark"></span>
+                            أوافق على تلقي التذكيرات والإشعارات عبر الرسائل النصية والبريد الإلكتروني
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelRegistration">إلغاء</button>
+                        <button type="submit" class="btn-primary" id="confirmRegistration">
+                            <i class="fas fa-user-plus"></i>
+                            تأكيد التسجيل
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الشروط والأحكام</h3>
+                <button class="modal-close" id="closeTermsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="terms-content">
+                    <h4>شروط التسجيل في الدورات التدريبية</h4>
+                    <ul>
+                        <li>يجب على المتدرب الالتزام بحضور جميع جلسات الدورة التدريبية</li>
+                        <li>نسبة الحضور المطلوبة للحصول على شهادة الإتمام هي 75% كحد أدنى</li>
+                        <li>يجب إحضار الهوية الوطنية الأصلية في اليوم الأول من الدورة</li>
+                        <li>في حالة الغياب لأكثر من 25% من الجلسات، لن يحصل المتدرب على الشهادة</li>
+                        <li>يحق للمؤسسة إلغاء الدورة في حالة عدم وصول العدد المطلوب من المتدربين</li>
+                        <li>يجب إشعار إدارة التدريب بأي تغيير في بيانات الاتصال</li>
+                        <li>المتدرب مسؤول عن الحضور في الوقت المحدد والالتزام بآداب التدريب</li>
+                        <li>يحق للمؤسسة فصل أي متدرب يخل بنظام التدريب أو آدابه</li>
+                    </ul>
+                    
+                    <h4>حقوق المتدرب</h4>
+                    <ul>
+                        <li>الحصول على تدريب عالي الجودة من مدربين مؤهلين</li>
+                        <li>الحصول على المواد التدريبية اللازمة</li>
+                        <li>الحصول على شهادة إتمام معتمدة عند استيفاء شروط الحضور</li>
+                        <li>الحصول على تقييم عادل ومنصف</li>
+                        <li>حرية إبداء الرأي والمشاركة في التقييم</li>
+                    </ul>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-primary" id="acceptTerms">موافق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="شعار الهيئة العامة للتدريب التقني والمهني">
+                        <div>
+                            <h3>الهيئة العامة للتدريب التقني والمهني</h3>
+                            <p>فرع حائل</p>
+                        </div>
+                    </div>
+                    <p>نحن نقدم أفضل البرامج التدريبية لتطوير مهاراتك المهنية والشخصية</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="index.html#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +966 53 463 0161</p>
+                        <p><i class="fas fa-envelope"></i> sheikhaalbander@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> حائل، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 الهيئة العامة للتدريب التقني والمهني - فرع حائل. جميع الحقوق محفوظة.</p>
+                <p>تم التطوير بواسطة: شيخة بندر الشمري</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+</html> 

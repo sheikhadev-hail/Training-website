@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الحضور - المؤسسة العامة للتدريب المهني والتقني</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3498db">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="تسجيل الحضور">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="apple-touch-icon" href="images/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/attendance.css">
+    
+    <!-- QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.svg" alt="شعار المؤسسة العامة للتدريب المهني والتقني" class="logo-img">
+                <div class="logo-text">
+                    <h1>المؤسسة العامة للتدريب المهني والتقني</h1>
+                    <p>فرع حائل</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="courses.html">الدورات</a></li>
+                    <li><a href="attendance.html" class="active">تسجيل الحضور</a></li>
+                    <li><a href="#" onclick="logout()" class="logout-btn">تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>تسجيل الحضور</h1>
+                <p>امسح رمز QR الخاص بالجلسة التدريبية لتسجيل حضورك</p>
+            </div>
+
+            <!-- User Info -->
+            <div class="user-info" id="userInfo">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userName">جاري التحميل...</h3>
+                        <p id="userNationalId">-</p>
+                        <span class="user-status" id="userStatus">متدرب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Scanner Section -->
+            <div class="scanner-section">
+                <div class="scanner-container">
+                    <div class="scanner-header">
+                        <h2>مسح رمز QR</h2>
+                        <p>وجّه الكاميرا نحو رمز QR الخاص بالجلسة</p>
+                    </div>
+                    
+                    <div class="scanner-body">
+                        <div id="qr-reader" class="qr-reader"></div>
+                        <div class="scanner-overlay">
+                            <div class="scan-frame"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-controls">
+                        <button id="startScan" class="btn-primary">
+                            <i class="fas fa-camera"></i>
+                            بدء المسح
+                        </button>
+                        <button id="stopScan" class="btn-secondary" style="display: none;">
+                            <i class="fas fa-stop"></i>
+                            إيقاف المسح
+                        </button>
+                        <button id="switchCamera" class="btn-outline" style="display: none;">
+                            <i class="fas fa-sync-alt"></i>
+                            تبديل الكاميرا
+                        </button>
+                    </div>
+                    
+                    <!-- Manual Entry -->
+                    <div class="manual-entry">
+                        <p>لا تستطيع مسح الرمز؟</p>
+                        <button id="manualEntry" class="btn-link">
+                            <i class="fas fa-keyboard"></i>
+                            إدخال الرمز يدوياً
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Attendance -->
+            <div class="recent-attendance">
+                <div class="section-header">
+                    <h2>سجل الحضور الأخير</h2>
+                    <button id="refreshAttendance" class="btn-outline">
+                        <i class="fas fa-refresh"></i>
+                        تحديث
+                    </button>
+                </div>
+                
+                <div class="attendance-list" id="attendanceList">
+                    <div class="loading-attendance">
+                        <div class="spinner"></div>
+                        <p>جاري تحميل سجل الحضور...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Manual Entry Modal -->
+    <div class="modal" id="manualEntryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إدخال رمز الحضور يدوياً</h3>
+                <button class="modal-close" id="closeManualModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="manualAttendanceForm">
+                    <div class="form-group">
+                        <label for="attendanceCode">رمز الحضور</label>
+                        <input type="text" id="attendanceCode" name="attendanceCode" 
+                               placeholder="أدخل رمز الحضور" maxlength="20" required>
+                        <small class="form-hint">اطلب الرمز من مدرب الدورة</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelManual">إلغاء</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-check"></i>
+                            تسجيل الحضور
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>تم تسجيل الحضور بنجاح!</h3>
+                <div class="attendance-details" id="attendanceDetails">
+                    <!-- Details will be populated here -->
+                </div>
+                <button class="btn-primary" id="closeSuccessModal">موافق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content error-content">
+            <div class="modal-body">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>خطأ في تسجيل الحضور</h3>
+                <p id="errorMessage">حدث خطأ غير متوقع</p>
+                <button class="btn-primary" id="closeErrorModal">موافق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/attendance.js"></script>
+</body>
+</html>

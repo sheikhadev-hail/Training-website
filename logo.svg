@@ -1,0 +1,30 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Central Star/Flower Design -->
+  <g transform="translate(100, 80)">
+    <!-- Central dark gray star -->
+    <polygon points="0,-15 4,-4 15,0 4,4 0,15 -4,4 -15,0 -4,-4" fill="#34495e"/>
+    
+    <!-- Teal petals -->
+    <polygon points="0,-25 8,-8 25,0 8,8 0,25 -8,8 -25,0 -8,-8" fill="#1abc9c" opacity="0.8"/>
+    <polygon points="25,0 8,8 0,25 -8,8 -25,0 -8,-8 0,-25 8,-8" fill="#1abc9c" opacity="0.8"/>
+    
+    <!-- Light green petals -->
+    <polygon points="8,-8 25,0 8,8 0,25 -8,8 -25,0 -8,-8 0,-25" fill="#2ecc71" opacity="0.8"/>
+    <polygon points="-8,8 -25,0 -8,-8 0,-25 8,-8 25,0 8,8 0,25" fill="#2ecc71" opacity="0.8"/>
+  </g>
+  
+  <!-- Base/V-shape -->
+  <g transform="translate(100, 120)">
+    <polygon points="-20,0 -10,20 10,20 20,0" fill="#34495e"/>
+  </g>
+  
+  <!-- Arabic Text -->
+  <text x="100" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#7f8c8d">
+    المؤسسة العامة للتدريب التقني والمهني
+  </text>
+  
+  <!-- English Text -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7f8c8d">
+    Technical and Vocational Training Corporation
+  </text>
+</svg> 
